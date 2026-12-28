@@ -1,11 +1,12 @@
 pub mod parser;
+pub mod query;
 pub mod storage;
 pub mod store;
+pub mod tx;
 
 use crate::parser::Command;
 use crate::storage::{Storage, StorageError};
 
-/// Run a parsed command against any Storage backend.
 pub fn run_command<S: Storage>(
     storage: &mut S,
     cmd: Command,
