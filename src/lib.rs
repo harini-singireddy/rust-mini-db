@@ -1,5 +1,6 @@
 pub mod parser;
 pub mod query;
+pub mod shared;
 pub mod storage;
 pub mod store;
 pub mod tx;
