@@ -1,14 +1,41 @@
+//! A small in-memory key-value store built as a phased Rust learning project.
+//!
+//! The crate is organized into modules:
+//! - [`parser`] — parses user input into [`parser::Command`] values
+//! - [`storage`] — the [`storage::Storage`] trait and backends
+//! - [`query`] — borrowed prefix/filter queries over a storage backend
+//! - [`tx`] — a [`tx::Transaction`] that buffers writes until commit
+//! - [`shared`] — `Rc`/`RefCell` shared ownership examples
+//! - [`concurrent`] — `Arc`/`Mutex`/`mpsc` thread-safe patterns
+//!
+//! # Example
+//!
+//! ```
+//! use rust_mini_db::parser::{parse, Command};
+//! use rust_mini_db::storage::MemoryStorage;
+//! use rust_mini_db::run_command;
+//!
+//! let mut storage = MemoryStorage::new();
+//! let cmd = parse("SET greeting hello").unwrap();
+//! let out = run_command(&mut storage, cmd).unwrap();
+//! assert_eq!(out, "SET ok");
+//! ```
+#![warn(missing_docs)]
+
 pub mod concurrent;
 pub mod parser;
 pub mod query;
 pub mod shared;
 pub mod storage;
-pub mod store;
 pub mod tx;
 
 use crate::parser::Command;
 use crate::storage::{Storage, StorageError};
 
+/// Execute a parsed [`Command`] against any [`Storage`] backend.
+///
+/// Returns a human-readable result string on success, or a [`StorageError`]
+/// if the backend fails.
 pub fn run_command<S: Storage>(
     storage: &mut S,
     cmd: Command,

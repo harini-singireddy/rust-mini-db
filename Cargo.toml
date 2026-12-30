@@ -1,6 +1,13 @@
 [package]
 name = "rust-mini-db"
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+description = "A phased Rust learning project: an in-memory key-value store."
+license = "MIT"
+repository = "https://github.com/<harini-singireddy>/rust-mini-db"
+
+[features]
+default = ["file-storage"]
+file-storage = []
 
 [dependencies]
