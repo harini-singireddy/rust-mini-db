@@ -1,3 +1,4 @@
+pub mod concurrent;
 pub mod parser;
 pub mod query;
 pub mod shared;
